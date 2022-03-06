@@ -1,8 +1,13 @@
-Plugins that can be installed externally:
+# Plugins that can be installed externally:
 
-Obc: https://gist.github.com/souravkl11/bad445c76b94485be3917c0d3cd94a04
-Pushpa 1, Pushpa 2: https://pastebin.com/raw/7eUtGzs2
-Master 1, Master 2: https://pastebin.com/raw/uNZzP9RV
-Spdf: https://gist.github.com/souravkl11/2607bcc2550a2e2325d985dcfa882cb6
-Xsearch, Xdownload: https://gist.githubusercontent.com/souravkl11/8b7e77e85038f0dcf2e301b757f698c5/raw
-Download: https://pastebin.com/raw/dYancz8D
+### Obc: https://gist.github.com/souravkl11/bad445c76b94485be3917c0d3cd94a04
+### <br>
+### Pushpa 1, Pushpa 2: https://pastebin.com/raw/7eUtGzs2
+###  <br>
+###  Master 1, Master 2: https://pastebin.com/raw/uNZzP9RV
+###  <br>
+### Spdf: https://gist.github.com/souravkl11/2607bcc2550a2e2325d985dcfa882cb6
+###  <br>
+###  Xsearch, Xdownload: https://gist.githubusercontent.com/souravkl11/8b7e77e85038f0dcf2e301b757f698c5/raw
+###  <br>
+###  Download: https://pastebin.com/raw/dYancz8D
