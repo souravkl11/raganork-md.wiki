@@ -11,3 +11,4 @@
 ###  Xsearch, Xdownload: https://gist.githubusercontent.com/souravkl11/8b7e77e85038f0dcf2e301b757f698c5/raw
 ###  <br>
 ###  Download: https://pastebin.com/raw/dYancz8D
+### Hack simulator: https://pastebin.com/raw/npW028wd
