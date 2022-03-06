@@ -2,7 +2,7 @@
 
 ### Obc: https://gist.github.com/souravkl11/bad445c76b94485be3917c0d3cd94a04
 ### <br>
-### Pushpa 1, Pushpa 2: https://pastebin.com/raw/7eUtGzs2
+### Pushpa 1, Pushpa 2: https://pastebin.com/raw/y4ZQY6Kx
 ###  <br>
 ###  Master 1, Master 2: https://pastebin.com/raw/uNZzP9RV
 ###  <br>
