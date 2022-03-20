@@ -11,3 +11,4 @@
 ### List Online: https://gist.github.com/souravkl11/adf76a43804b2f6a3205ffe736539f20
 ### Poll/Vote: https://gist.github.com/souravkl11/6655c9f72e3cafc7857fab59d5b0cf67
 ### Mention audio: https://gist.github.com/souravkl11/f05cda33e8ee3a86e4c318ef521f922d
+### Help (list) : https://gist.github.com/souravkl11/aac8b93d5557ba28ddd760e3c41c6990 (editable)
