@@ -9,8 +9,8 @@
 ### Hack simulator: https://pastebin.com/raw/npW028wd
 ### List with response: https://gist.github.com/souravkl11/9ebf9421f8bf282965b53736e7c1c9e8
 ### List Online: https://gist.github.com/souravkl11/adf76a43804b2f6a3205ffe736539f20
-### Mention audio: https://gist.github.com/souravkl11/f05cda33e8ee3a86e4c318ef521f922d
-### Help (list) : https://gist.github.com/souravkl11/aac8b93d5557ba28ddd760e3c41c6990 (editable)
+### Mention audio: https://gist.github.com/souravkl11/f05cda33e8ee3a86e4c318ef521f922d (edit & use)
+### Help (list) : https://gist.github.com/souravkl11/aac8b93d5557ba28ddd760e3c41c6990 (edit & use)
 ### List command: https://gist.github.com/souravkl11/a7c6b621f7a7bf139c5e4335cb5e51c0
 ### Tintu: https://gist.github.com/souravkl11/b0f75ca5672e47a7c392fbdbacdeaff9
 ### ocmd (owner commands): https://gist.github.com/souravkl11/b3cd6fdddfe73f6099a693019354b279
