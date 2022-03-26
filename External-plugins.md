@@ -14,3 +14,4 @@
 ### List command: https://gist.github.com/souravkl11/a7c6b621f7a7bf139c5e4335cb5e51c0
 ### Tintu: https://gist.github.com/souravkl11/b0f75ca5672e47a7c392fbdbacdeaff9
 ### ocmd (owner commands): https://gist.github.com/souravkl11/b3cd6fdddfe73f6099a693019354b279
+### Kik: https://gist.github.com/souravkl11/2b93952ecc28a23549fb4c542cd1bb09
