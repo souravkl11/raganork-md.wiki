@@ -15,5 +15,5 @@
 ### Tintu: https://gist.github.com/souravkl11/b0f75ca5672e47a7c392fbdbacdeaff9 (Fun 😂)
 ### ocmd (owner commands): https://gist.github.com/souravkl11/b3cd6fdddfe73f6099a693019354b279 (Info ℹ️)
 ### Kik: https://gist.github.com/souravkl11/2b93952ecc28a23549fb4c542cd1bb09 (Utility 🔧)
-### Audio to url: http://gist.github.com/souravkl11/262eca2645741281c0805f0827b5992d
+### Audio to url: https://gist.github.com/souravkl11/262eca2645741281c0805f0827b5992d
 ### News (list): https://gist.github.com/souravkl11/d74528f0525e645147692c5a8407d170
