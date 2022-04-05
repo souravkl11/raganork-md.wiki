@@ -17,3 +17,4 @@
 ### Kik: https://gist.github.com/souravkl11/2b93952ecc28a23549fb4c542cd1bb09 (Utility 🔧)
 ### Audio to url: https://gist.github.com/souravkl11/262eca2645741281c0805f0827b5992d
 ### News (list): https://gist.github.com/souravkl11/d74528f0525e645147692c5a8407d170
+### Emoji: https://gist.github.com/souravkl11/cb0b2686a1da4bd3dd71e8d8848d4a9d
