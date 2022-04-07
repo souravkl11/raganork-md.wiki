@@ -20,4 +20,6 @@ Take keys can be used to change sticker metadata and other webp related commands
 
 e99de6a9283d027a0d0215c19c3b55db
 
-41323bf9ddc5de66f7f258534008a88f 
+41323bf9ddc5de66f7f258534008a88f
+
+Set them using .setvar TAKE_KEY: 
