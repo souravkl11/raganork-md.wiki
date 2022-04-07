@@ -4,6 +4,7 @@
 ### Obc: https://gist.github.com/souravkl11/f0948279233366f0be237f33be9944e4
 ### Pushpa 1, Pushpa 2: https://gist.github.com/souravkl11/2c9d94439555cbec834262d9ad43dec5
 ###  Master 1, Master 2: https://gist.github.com/souravkl11/6641527b7e7a3703d81d4f84d5449174
+### Delete: https://gist.github.com/souravkl11/b094b321e771a3e5512d173fd76fae59
 ### Spdf: https://gist.github.com/souravkl11/2607bcc2550a2e2325d985dcfa882cb6
 ###  Xsearch, Xdownload: https://gist.githubusercontent.com/souravkl11/8b7e77e85038f0dcf2e301b757f698c5
 ### List with response: https://gist.github.com/souravkl11/9ebf9421f8bf282965b53736e7c1c9e8
