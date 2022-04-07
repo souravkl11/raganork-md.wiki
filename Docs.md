@@ -10,3 +10,14 @@
 ## Creating broadcast lists
 For creating broadcast lists, you must provide a list of jids and a name. You can get complete jids by using **.getjids group** or **pm**
 **.newbc** Name,jid jid jid jid.... (_Use this name for obc and bc_)
+
+## Take keys
+Take keys can be used to change sticker metadata and other webp related commands. These keys are unlimited so, use can use one of these below:
+
+4225b7722e2ea9ab04258fbc9c5b710b
+
+90d68c15ad1aa89fe7c68bce44938648
+
+e99de6a9283d027a0d0215c19c3b55db
+
+41323bf9ddc5de66f7f258534008a88f 
