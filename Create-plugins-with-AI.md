@@ -1,4 +1,4 @@
-## Just copy this text, and send it to any AIs like ChatGPT, Claude, Gemini etc...
+## Just copy this text, and send it to any AIs like ChatGPT, Claude, Gemini etc.. They'll take care of the rest
 ```
 # Raganork-MD Plugin Cheat Sheet
 ## Basic Plugin Structure
