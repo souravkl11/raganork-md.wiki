@@ -4,15 +4,15 @@
 <p>A comprehensive guide to creating plugins for the Raganork-MD WhatsApp bot.</p>
 <h2>Table of Contents</h2>
 <ul>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#plugin-structure">Plugin Structure</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#basic-commands">Basic Commands</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#message-object-properties">Message Object Properties</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#sending-messages">Sending Messages</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#message-actions">Message Actions</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#event-handlers">Event Handlers</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#group-management">Group Management</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#file-handling">File Handling</a></li>
-<li><a href="https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#best-practices">Best Practices</a></li>
+<li><a href="#plugin-structure">Plugin Structure</a></li>
+<li><a href="#basic-commands">Basic Commands</a></li>
+<li><a href="#message-object-properties">Message Object Properties</a></li>
+<li><a href="#sending-messages">Sending Messages</a></li>
+<li><a href="#message-actions">Message Actions</a></li>
+<li><a href="#event-handlers">Event Handlers</a></li>
+<li><a href="#group-management">Group Management</a></li>
+<li><a href="#file-handling">File Handling</a></li>
+<li><a href="#best-practices">Best Practices</a></li>
 </ul>
 <h2>Plugin Structure</h2>
 <h3>File Organization</h3>
@@ -563,15 +563,15 @@ Module({
 A comprehensive guide to creating plugins for the Raganork-MD WhatsApp bot.
 
 ## Table of Contents
-- [[Plugin Structure](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#plugin-structure)](#plugin-structure)
-- [[Basic Commands](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#basic-commands)](#basic-commands)
-- [[Message Object Properties](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#message-object-properties)](#message-object-properties)
-- [[Sending Messages](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#sending-messages)](#sending-messages)
-- [[Message Actions](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#message-actions)](#message-actions)
-- [[Event Handlers](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#event-handlers)](#event-handlers)
-- [[Group Management](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#group-management)](#group-management)
-- [[File Handling](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#file-handling)](#file-handling)
-- [[Best Practices](https://claude.ai/chat/f065bfe6-7521-4174-a80f-3149e6734450#best-practices)](#best-practices)
+- [[Plugin Structure](#plugin-structure)](#plugin-structure)
+- [[Basic Commands](#basic-commands)](#basic-commands)
+- [[Message Object Properties](#message-object-properties)](#message-object-properties)
+- [[Sending Messages](#sending-messages)](#sending-messages)
+- [[Message Actions](#message-actions)](#message-actions)
+- [[Event Handlers](#event-handlers)](#event-handlers)
+- [[Group Management](#group-management)](#group-management)
+- [[File Handling](#file-handling)](#file-handling)
+- [[Best Practices](#best-practices)](#best-practices)
 
 ## Plugin Structure
 
