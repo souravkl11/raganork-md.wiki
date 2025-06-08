@@ -364,10 +364,10 @@ Module({
     
     try {
         // Download as buffer
-        const buffer = await message.download('buffer');
+        const buffer = await message.reply_message.download('buffer');
         
         // Download as file (saved to temp folder)
-        const filePath = await message.download('file');
+        const filePath = await message.reply_message.download('file');
         
         await message.reply(`Downloaded to: ${filePath}`);
     } catch (error) {
