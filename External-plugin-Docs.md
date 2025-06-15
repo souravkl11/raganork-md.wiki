@@ -20,6 +20,7 @@
 * [Plugin Structure](#plugin-structure)
 * [Basic Commands](#basic-commands)
 * [Message Object Properties](#message-object-properties)
+* [In-chat debugging](#in-chat-debugging)
 * [Sending Messages](#sending-messages)
 * [Message Actions](#message-actions)
 * [Event Handlers](#event-handlers)
@@ -162,6 +163,26 @@ Module({
 ```
 
 ---
+
+## In-chat Debugging
+
+You can test plugin code directly through WhatsApp by using the `>` prefix in a chat with the bot.
+
+For example:
+
+```
+> return message.quoted
+```
+
+This acts like a JavaScript `eval` and will execute the code inside the bot environment. The return value will be sent back as a message in the form of a string.
+
+Use it to:
+
+* Inspect message or client objects
+* Test logic without restarting the bot
+* Quickly debug small issues
+
+Be careful with what you run — don’t execute anything that could affect sessions, files, or bot stability.
 
 ## Sending Messages
 
