@@ -12,3 +12,7 @@ This wiki provides documentation for extending and customizing the **Raganork MD
 * ### [External Plugin Docs](https://github.com/souravkl11/raganork-md/wiki/External-plugin-Docs)
 
   Documentation about how to write and structure your own plugins to be used externally in Raganork MD.
+
+* ### [Advanced Command Wiki](https://github.com/souravkl11/raganork-md/wiki/Advanced%E2%80%90Commands)
+
+  Some hidden & useful features
