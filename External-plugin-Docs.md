@@ -58,7 +58,7 @@ Module({
     desc: 'Says hello',
     type: 'misc'
 }, async (message, match) => {
-    await message.reply('Hello World!');
+    await message.sendReply('Hello World!');
 });
 ```
 
@@ -88,7 +88,7 @@ Module({
     type: 'misc'
 }, async (message, match) => {
     const start = Date.now();
-    const sent = await message.reply('Pinging...');
+    const sent = await message.sendReply('Pinging...');
     const end = Date.now();
 
     await message.edit(`Pong! ${end - start}ms`, message.jid, sent.key);
@@ -105,8 +105,8 @@ Module({
     type: 'misc'
 }, async (message, match) => {
     const text = match[1];
-    if (!text) return await message.reply('Please provide text to repeat!');
-    await message.reply(text);
+    if (!text) return await message.sendReply('Please provide text to repeat!');
+    await message.sendReply(text);
 });
 ```
 
@@ -119,7 +119,7 @@ Module({
     desc: 'Restart the bot',
     type: 'owner'
 }, async (message) => {
-    await message.reply('Restarting bot...');
+    await message.sendReply('Restarting bot...');
     process.exit();
 });
 ```
@@ -163,7 +163,7 @@ Module({
     if (message.reply_message) {
         info += `Replying to: ${message.reply_message.senderName}\n`;
     }
-    await message.reply(info);
+    await message.sendReply(info);
 });
 ```
 
@@ -211,7 +211,7 @@ Be careful with what you run — don’t execute anything that could affect sess
 ### Text Messages
 
 ```js
-await message.reply('Hello!');
+await message.sendReply('Hello!');
 await message.send('Hello!');
 await message.sendMessage('Hello!', 'text');
 ```
@@ -283,7 +283,7 @@ Module({
     fromMe: true,
     desc: 'React to a message'
 }, async (message, match) => {
-    if (!message.reply_message) return message.reply('Reply to a message!');
+    if (!message.reply_message) return message.sendReply('Reply to a message!');
     const emoji = match[1] || '👍';
     await message.client.sendMessage(message.jid, {
         react: {
@@ -302,7 +302,7 @@ Module({
     fromMe: true,
     desc: 'Delete a message'
 }, async (message) => {
-    if (!message.reply_message) return message.reply('Reply to a message!');
+    if (!message.reply_message) return message.sendReply('Reply to a message!');
     await message.client.sendMessage(message.jid, { delete: message.quoted.key });
 });
 ```
@@ -315,9 +315,9 @@ Module({
     fromMe: true,
     desc: 'Edit a message'
 }, async (message, match) => {
-    if (!match[1]) return message.reply('Provide new text!');
+    if (!match[1]) return message.sendReply('Provide new text!');
     if (!message.reply_message || !message.quoted.key.fromMe) {
-        return message.reply('Reply to your own message!');
+        return message.sendReply('Reply to your own message!');
     }
     await message.edit(match[1], message.jid, message.quoted.key);
 });
@@ -335,7 +335,7 @@ Module({
     fromMe: false
 }, async (message) => {
     if (message.message.toLowerCase().includes('hello')) {
-        await message.reply('Hi there!');
+        await message.sendReply('Hi there!');
     }
 });
 ```
@@ -407,12 +407,12 @@ Module({
     fromMe: true,
     desc: 'Download replied media'
 }, async (message) => {
-    if (!message.reply_message) return message.reply('Reply to media!');
+    if (!message.reply_message) return message.sendReply('Reply to media!');
     try {
         const filePath = await message.reply_message.download('file');
-        await message.reply(`Saved to: ${filePath}`);
+        await message.sendReply(`Saved to: ${filePath}`);
     } catch {
-        await message.reply('Download failed!');
+        await message.sendReply('Download failed!');
     }
 });
 ```
@@ -432,7 +432,7 @@ Module({
     desc: 'Set a custom variable'
 }, async (message, match) => {
     const [key, value] = match[1].split('=');
-    if (!key || !value) return message.reply('Use: setmyvar KEY=VALUE');
+    if (!key || !value) return message.sendReply('Use: setmyvar KEY=VALUE');
     
     await setVar(key.trim(), value.trim(), message);
 });
@@ -450,15 +450,15 @@ Module({
     
     if (option === 'off') {
         await setVar('ANTI_DELETE', 'off');
-        return message.reply('Anti-delete disabled ❌');
+        return message.sendReply('Anti-delete disabled ❌');
     }
     
     if (option === 'chat' || option === 'sudo') {
         await setVar('ANTI_DELETE', option);
-        return message.reply(`Anti-delete set to ${option} ✅`);
+        return message.sendReply(`Anti-delete set to ${option} ✅`);
     }
     
-    return message.reply('Use: antidelete chat|sudo|off');
+    return message.sendReply('Use: antidelete chat|sudo|off');
 });
 ```
 
@@ -471,10 +471,10 @@ Module({
     desc: 'Enable/disable commands'
 }, async (message, match) => {
     const command = match[1];
-    if (!command) return message.reply('Specify a command to toggle');
+    if (!command) return message.sendReply('Specify a command to toggle');
     
     // Toggle logic here
-    await message.reply(`Command ${command} toggled`);
+    await message.sendReply(`Command ${command} toggled`);
 });
 ```
 
@@ -492,9 +492,9 @@ Module({
     fromMe: false,
     desc: 'Remove member from group'
 }, async (message) => {
-    if (!message.isGroup) return message.reply('Use in a group only!');
+    if (!message.isGroup) return message.sendReply('Use in a group only!');
     const isUserAdmin = await isAdmin(message, message.sender);
-    if (!isUserAdmin) return message.reply('You need admin rights!');
+    if (!isUserAdmin) return message.sendReply('You need admin rights!');
 });
 ```
 
@@ -506,13 +506,13 @@ Module({
     fromMe: false,
     desc: 'Get group information'
 }, async (message) => {
-    if (!message.isGroup) return message.reply('Not a group!');
+    if (!message.isGroup) return message.sendReply('Not a group!');
     try {
         const meta = await message.client.groupMetadata(message.jid);
         const info = `*Group Info:*\nName: ${meta.subject}\nMembers: ${meta.participants.length}\nCreated: ${new Date(meta.creation * 1000).toDateString()}`;
-        await message.reply(info);
+        await message.sendReply(info);
     } catch {
-        await message.reply('Failed to get group info.');
+        await message.sendReply('Failed to get group info.');
     }
 });
 ```
@@ -547,14 +547,14 @@ Module({
     fromMe: false,
     desc: 'Get file information'
 }, async (message) => {
-    if (!message.reply_message) return message.reply('Reply to a file!');
+    if (!message.reply_message) return message.sendReply('Reply to a file!');
     const msg = message.data.message;
     const type = Object.keys(msg)[0];
     const file = msg[type];    if (file.mimetype) {
         let info = `*File Info:*\nType: ${file.mimetype}\nSize: ${file.fileLength || 'Unknown'}\nName: ${file.fileName || 'Unknown'}`;
-        await message.reply(info);
+        await message.sendReply(info);
     } else {
-        await message.reply('No file found.');
+        await message.sendReply('No file found.');
     }
 });
 ```
@@ -667,7 +667,7 @@ Module({
     desc: 'Convert media to document format'
 }, async (message, match) => {
     if (!message.reply_message) {
-        return message.reply('Reply to a media file!');
+        return message.sendReply('Reply to a media file!');
     }
     
     try {
@@ -698,7 +698,7 @@ Module({
         // Clean up temporary file
         fs.unlinkSync(filePath);
     } catch (error) {
-        await message.reply('Conversion failed!');
+        await message.sendReply('Conversion failed!');
     }
 });
 ```
@@ -719,11 +719,11 @@ Module({
     if (urlMatch) url = urlMatch[0];
     
     if (!url || !url.startsWith('http')) {
-        return message.reply('Please provide a valid URL!');
+        return message.sendReply('Please provide a valid URL!');
     }
     
     try {
-        await message.reply('Downloading...');
+        await message.sendReply('Downloading...');
         
         // ✅ Preferred: Use stream for direct download without buffering
         const response = await axios.get(url, {
@@ -744,7 +744,7 @@ Module({
             caption: `Downloaded from: ${url}`
         });
     } catch (error) {
-        await message.reply('Download failed!');
+        await message.sendReply('Download failed!');
     }
 });
 ```
@@ -760,7 +760,7 @@ Module({
     desc: 'Make audio slower'
 }, async (message, match) => {
     if (!message.reply_message?.audio) {
-        return message.reply('Reply to an audio file!');
+        return message.sendReply('Reply to an audio file!');
     }
     
     try {
@@ -778,7 +778,7 @@ Module({
                 });
             });
     } catch (error) {
-        await message.reply('Processing failed!');
+        await message.sendReply('Processing failed!');
     }
 });
 ```
@@ -792,10 +792,10 @@ Module({
 ```js
 try {
     // Your logic
-    await message.reply('Success!');
+    await message.sendReply('Success!');
 } catch (error) {
     console.error(error);
-    await message.reply('An error occurred.');
+    await message.sendReply('An error occurred.');
 }
 ```
 
@@ -803,7 +803,7 @@ try {
 
 ```js
 if (!/^[0-9+\-*/\s().]+$/.test(expression)) {
-    return await message.reply('Invalid expression!');
+    return await message.sendReply('Invalid expression!');
 }
 ```
 
@@ -822,18 +822,18 @@ Module({
     const delay = 10000;
 
     if (cooldown.has(id) && now - cooldown.get(id) < delay) {
-        return message.reply('Wait a bit before using again.');
+        return message.sendReply('Wait a bit before using again.');
     }
 
     cooldown.set(id, now);
-    await message.reply('Executed!');
+    await message.sendReply('Executed!');
 });
 ```
 
 ### 4. Async Operations & Loading States
 
 ```js
-const msg = await message.reply('Working...');
+const msg = await message.sendReply('Working...');
 await new Promise(r => setTimeout(r, 5000));
 await message.edit('Done!', message.jid, msg.key);
 ```
@@ -844,7 +844,7 @@ await message.edit('Done!', message.jid, msg.key);
 // Use environment variables for sensitive data
 const API_KEY = process.env.MY_API_KEY;
 if (!API_KEY) {
-    return message.reply('API key not configured!');
+    return message.sendReply('API key not configured!');
 }
 ```
 
@@ -928,7 +928,7 @@ Module({
     fromMe: false,
     desc: 'Echo message'
 }, async (message, match) => {
-    await message.reply(`You said: ${match[1]}`);
+    await message.sendReply(`You said: ${match[1]}`);
 });
 
 // Plugin startup notification
@@ -966,7 +966,7 @@ Module({
     fromMe: true,
     desc: 'Save replied media'
 }, async (message) => {
-    if (!message.reply_message) return message.reply('Reply to media!');
+    if (!message.reply_message) return message.sendReply('Reply to media!');
     
     // ✅ Use stream for efficient media handling
     const filePath = await message.reply_message.download();
