@@ -51,10 +51,12 @@ raganork-md/
 
 ```js
 const { Module } = require('../main');
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
 
 Module({
     pattern: 'hello ?(.*)',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Says hello',
     type: 'misc'
 }, async (message, match) => {
@@ -76,14 +78,32 @@ Module({
 
 ---
 
+### Dynamic fromMe Configuration
+
+To make plugins work in both public and private modes, avoid hardcoding `fromMe` to `true` or `false`. Instead, set it dynamically based on the bot's mode:
+
+```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+```
+
+Then use `fromMe: isPrivateBot` in your modules. This allows the plugin to work for everyone in public mode and only for the owner in private mode.
+
+**Note:** Only use hardcoded `fromMe: true` for owner-only features like restarts, configurations, or anti-features.
+
+---
+
 ## Basic Commands
 
 ### Simple Text Command
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'ping',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Check bot response time',
     type: 'misc'
 }, async (message, match) => {
@@ -98,9 +118,12 @@ Module({
 ### Command with Parameters
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'say ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Repeat your message',
     type: 'misc'
 }, async (message, match) => {
@@ -151,9 +174,12 @@ message.list
 ### Context Example
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'info',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Get message information'
 }, async (message) => {
     let info = `*Message Info:*\n`;
@@ -278,9 +304,12 @@ await message.client.sendMessage(message.jid, {
 ### React to Messages
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'react ?(.*)',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'React to a message'
 }, async (message, match) => {
     if (!message.reply_message) return message.sendReply('Reply to a message!');
@@ -297,9 +326,12 @@ Module({
 ### Delete Messages
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'delete',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Delete a message'
 }, async (message) => {
     if (!message.reply_message) return message.sendReply('Reply to a message!');
@@ -310,9 +342,12 @@ Module({
 ### Edit Messages
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'edit ?(.*)',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Edit a message'
 }, async (message, match) => {
     if (!match[1]) return message.sendReply('Provide new text!');
@@ -330,9 +365,12 @@ Module({
 ### All Text Messages
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     on: 'text',
-    fromMe: false
+    fromMe: isPrivateBot
 }, async (message) => {
     if (message.message.toLowerCase().includes('hello')) {
         await message.sendReply('Hi there!');
@@ -390,11 +428,14 @@ Module({
 ### Media Listeners
 
 ```js
-Module({ on: 'image', fromMe: false }, async (message) => {
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
+Module({ on: 'image', fromMe: isPrivateBot }, async (message) => {
     await message.reply('Image received.');
 });
 
-Module({ on: 'video', fromMe: false }, async (message) => {
+Module({ on: 'video', fromMe: isPrivateBot }, async (message) => {
     await message.reply('Video received.');
 });
 ```
@@ -402,9 +443,12 @@ Module({ on: 'video', fromMe: false }, async (message) => {
 ### Download Media
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'download',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Download replied media'
 }, async (message) => {
     if (!message.reply_message) return message.sendReply('Reply to media!');
@@ -486,10 +530,12 @@ Module({
 
 ```js
 const { isAdmin } = require('./utils');
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
 
 Module({
     pattern: 'kick ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Remove member from group'
 }, async (message) => {
     if (!message.isGroup) return message.sendReply('Use in a group only!');
@@ -501,9 +547,12 @@ Module({
 ### Group Info
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'groupinfo',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Get group information'
 }, async (message) => {
     if (!message.isGroup) return message.sendReply('Not a group!');
@@ -524,9 +573,12 @@ Module({
 ### Send Documents
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'senddoc ?(.*)',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Send a document'
 }, async (message) => {
     const fs = require('fs');
@@ -542,9 +594,12 @@ Module({
 ### File Info
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'fileinfo',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Get file information'
 }, async (message) => {
     if (!message.reply_message) return message.sendReply('Reply to a file!');
@@ -661,9 +716,12 @@ await message.client.sendMessage(message.jid, {
 ### Media to Document Conversion (Stream-based)
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 Module({
     pattern: 'doc ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Convert media to document format'
 }, async (message, match) => {
     if (!message.reply_message) {
@@ -707,10 +765,12 @@ Module({
 
 ```js
 const axios = require('axios');
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
 
 Module({
     pattern: 'upload ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Download file from URL'
 }, async (message, match) => {
     let url = match[1] || (message.reply_message ? message.reply_message.text : '');
@@ -753,10 +813,12 @@ Module({
 
 ```js
 const ffmpeg = require('fluent-ffmpeg');
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
 
 Module({
     pattern: 'slow ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Make audio slower'
 }, async (message, match) => {
     if (!message.reply_message?.audio) {
@@ -811,10 +873,12 @@ if (!/^[0-9+\-*/\s().]+$/.test(expression)) {
 
 ```js
 const cooldown = new Map();
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
 
 Module({
     pattern: 'limited ?(.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Rate-limited command'
 }, async (message) => {
     const id = message.sender;
@@ -922,10 +986,13 @@ Module({
 ## Example Plugins
 
 ```js
+const config = require('../config');
+const isPrivateBot = config.MODE !== 'public';
+
 // Echo
 Module({
     pattern: 'echo (.*)',
-    fromMe: false,
+    fromMe: isPrivateBot,
     desc: 'Echo message'
 }, async (message, match) => {
     await message.sendReply(`You said: ${match[1]}`);
@@ -941,7 +1008,7 @@ Module({
 // Auto-convert images to documents (using streams)
 Module({
     on: 'image',
-    fromMe: false
+    fromMe: isPrivateBot
 }, async (message) => {
     if (message.message.includes('#doc')) {
         // ✅ Use stream for better memory management
@@ -963,7 +1030,7 @@ Module({
 // Save media with auto-naming (using streams)
 Module({
     pattern: 'save',
-    fromMe: true,
+    fromMe: isPrivateBot,
     desc: 'Save replied media'
 }, async (message) => {
     if (!message.reply_message) return message.sendReply('Reply to media!');
