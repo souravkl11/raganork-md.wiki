@@ -4,6 +4,65 @@ Welcome to the *real* showcase of Raganork-MD's most innovative, automation-driv
 
 ---
 
+## ⚙️ Handler (prefix) configuration
+
+Raganork-MD supports configurable command prefixes (a.k.a. *handlers*). This controls what characters must appear before a command like `ping`.
+
+### Environment variables
+
+- `HANDLERS`
+	- Set the allowed prefix character(s) or prefix string.
+	- Examples: `.` `!` `a` `😹` `\` `|` `!.` `!😹`
+- `MULTI_HANDLERS`
+	- When `true`, commands can be used **with or without** a prefix.
+	- When `false`, a prefix is **required**.
+
+### Common setups
+
+#### 1) Single handler character
+
+If `HANDLERS=!`:
+
+- `MULTI_HANDLERS=false` → `!ping` ✅, `ping` ❌
+- `MULTI_HANDLERS=true`  → `!ping` ✅, `ping` ✅
+
+#### 2) Multiple handler characters
+
+Put multiple prefix characters next to each other in `HANDLERS`.
+
+Example: `HANDLERS=!.😹` or `HANDLERS=a!`
+
+- `MULTI_HANDLERS=false` → `.ping` ✅, `!ping` ✅, `😹ping` ✅, `ping` ❌
+- `MULTI_HANDLERS=true`  → `.ping` ✅, `!ping` ✅, `😹ping` ✅, `ping` ✅
+
+With `HANDLERS=a!`:
+- `MULTI_HANDLERS=false` → `aping` ✅, `!ping` ✅, `ping` ❌
+- `MULTI_HANDLERS=true`  → `aping` ✅, `!ping` ✅, `ping` ✅
+
+This also works for “weird” but valid prefixes like `HANDLERS=\` or `HANDLERS=|`.
+
+#### 3) Multi-character prefix string
+
+If you want a *string* prefix like `..ping` or `##ping`, repeat the first character twice.
+
+Examples:
+
+- `HANDLERS=..` → requires `..ping`
+- `HANDLERS=##` → requires `##ping`
+
+With `MULTI_HANDLERS=true`, the whole string prefix becomes optional (so both `..ping` and `ping` will match).
+
+### Notes (important)
+
+- In `.env` / `config.env`, special characters are safest when wrapped in quotes:
+	- `HANDLERS="😹"`
+	- `HANDLERS="\\"` (backslash)
+	- `HANDLERS="|"`
+- Avoid using commas as “separators” unless you genuinely want comma to be a prefix too.
+	- `HANDLERS=!,😹` will treat `,` as a valid handler, meaning `,ping` will also work.
+
+---
+
 ## 🕒 Schedule Anything
 
 ### **schedule** — Schedule Any Message for Later
